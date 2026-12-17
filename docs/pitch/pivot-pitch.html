@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIVOT – סרטון הצגה לשופטים</title>
+<style>
+:root{--ink:#26301a;--olive:#4f6d2c;--olive-d:#3f5a24;--cream:#f4ead0;--sand:#e9edcf;--warn:#e0a526;--muted:#6b7357}
+*{box-sizing:border-box;margin:0}
+body{background:#111;font-family:system-ui,"Segoe UI",Arial,sans-serif;color:var(--ink);display:grid;place-items:center;min-height:100vh}
+#stage{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;background:linear-gradient(160deg,#f7f3df,#e9edcf 60%,#d7e2b4);overflow:hidden;container-type:size}
+.scene{position:absolute;inset:0;padding:6cqw 7cqw 13cqh;display:flex;flex-direction:column;justify-content:center;gap:2.4cqh;opacity:0;transform:translateY(3cqh);transition:opacity .6s,transform .6s;pointer-events:none}
+.scene.on{opacity:1;transform:none}
+h1{font-size:8.2cqw;font-weight:800;line-height:1.1}
+h2{font-size:5.2cqw;font-weight:800;line-height:1.15}
+p.sub{font-size:2.5cqw;line-height:1.45;color:var(--muted);max-width:75cqw}
+.logo{display:inline-grid;place-items:center;width:9cqw;height:9cqw;border-radius:2cqw;background:var(--olive);color:#fff;font-weight:800;font-size:5.5cqw}
+.row{display:flex;gap:2cqw;flex-wrap:wrap}
+.card{background:#fff;border:.25cqw solid #d9dcc0;border-radius:2cqw;padding:2cqw 2.4cqw;font-size:2.3cqw;line-height:1.4;box-shadow:0 1cqw 3cqw rgba(60,80,30,.12);flex:1;min-width:20cqw}
+.card b{display:block;font-size:2.7cqw;margin-bottom:.6cqh}
+.card.dark{background:var(--olive);color:var(--cream);border-color:var(--olive-d)}
+.pill{display:inline-block;background:var(--cream);border:.2cqw solid #cdbf8f;border-radius:5cqw;padding:.6cqh 1.6cqw;font-size:2cqw;font-weight:700}
+.big{font-size:11cqw;font-weight:800;color:var(--olive)}
+.pop{opacity:0;transform:scale(.92);transition:.5s}
+.on .pop{opacity:1;transform:none}
+.d1{transition-delay:.5s}.d2{transition-delay:1.5s}.d3{transition-delay:2.5s}.d4{transition-delay:3.5s}.d5{transition-delay:4.5s}
+.bar{height:1.6cqh;background:#dfe3c4;border-radius:2cqh;overflow:hidden;margin-top:1.2cqh}
+.bar i{display:block;height:100%;width:0;background:var(--olive);transition:width 3s 1s}
+.on .bar i{width:var(--w)}
+.map{position:relative;flex:1;min-height:34cqh;border-radius:2.4cqw;overflow:hidden;background:linear-gradient(#f7f3df,#d7e2b4);border:.25cqw solid #d9dcc0}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.node{position:absolute;width:6cqw;height:6cqw;border-radius:50%;background:var(--cream);border:.4cqw solid var(--olive);display:grid;place-items:center;font-size:2.6cqw;font-weight:800;transform:translate(50%,-50%);opacity:0;transition:.5s}
+.on .node{opacity:1}
+.node.done{background:var(--olive);color:#fff}
+.node.cur{box-shadow:0 0 0 .8cqw rgba(224,165,38,.55)}
+.node small{position:absolute;top:110%;font-size:1.7cqw;white-space:nowrap;background:var(--cream);padding:.2cqh 1cqw;border-radius:1cqw}
+.phone{position:absolute;inset-inline-start:6cqw;top:7cqh;height:74cqh;aspect-ratio:800/1013;border-radius:2.4cqh;border:.8cqh solid #26301a;object-fit:cover;box-shadow:0 2cqh 6cqh rgba(0,0,0,.35)}.live{padding-inline-start:46cqw}.live .sub,.live h2{max-width:44cqw}.scene>.pill,.scene>div>.logo{align-self:flex-start}.tag{background:#e0a526;color:#26301a}
+#cap{position:absolute;inset-inline:0;bottom:0;background:rgba(38,48,26,.92);color:#fff;padding:2cqh 6cqw;font-size:2.5cqw;line-height:1.4;text-align:center;min-height:11cqh;display:grid;place-items:center}
+#prog{position:absolute;top:0;inset-inline:0;height:.9cqh;background:rgba(0,0,0,.08)}
+#prog i{display:block;height:100%;background:var(--warn);width:0}
+#ctl{position:fixed;bottom:10px;inset-inline-start:10px;display:flex;gap:6px}
+#ctl button{background:#333;color:#fff;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px}
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="prog"><i></i></div>
+
+<section class="scene" data-t="6.6" data-cap="בגיל שבע עשרה מחליטים על שלוש שנים, עם מידע מפוזר ובלי ליווי מסודר.">
+  <span class="pill pop">הבעיה</span>
+  <h1 class="pop d1">איך מתכוננים לגיוס<br>כשלא יודעים מאיפה להתחיל?</h1>
+  <p class="sub pop d3">הרבה מידע, הרבה לחץ, ואין דרך אחת מסודרת שמלווה נער או נערה מהשאלות הראשונות ועד יום הגיוס.</p>
+</section>
+
+<section class="scene" data-t="6.6" data-cap="PIVOT היא אפליקציית ליווי עצמאית לבני נוער, מהשאלות הראשונות ועד יום הגיוס.">
+  <div class="pop"><span class="logo">P</span></div>
+  <h1 class="pop d1">PIVOT</h1>
+  <h2 class="pop d2" style="color:var(--olive)">ליווי חכם מהשאלות הראשונות ועד יום הגיוס</h2>
+  <p class="sub pop d3">אפליקציית ווב בעברית, מותאמת לנייד. עצמאית, ואינה קשורה לצה״ל.</p>
+</section>
+
+<section class="scene" data-t="8.8" data-cap="שאלון קצר, בלי תעודת זהות, מתאים תפקידים ומסביר למה. זה כיוון, לא סיכוי קבלה.">
+  <span class="pill pop">שלב 1 · מכירים את עצמי</span>
+  <h2 class="pop d1">מתאימים תפקידים, ומסבירים למה</h2>
+  <div class="row">
+    <div class="card pop d2"><b>שאלון קצר</b>מגמות, תחומי עניין, מיומנויות וניסיון. נשמר תוך כדי.</div>
+    <div class="card dark pop d3"><b>מפתח/ת תוכנה · 85% התאמה</b>הסבר אישי: אילו חוזקות שלך מתחברות לתפקיד, ומה כדאי לפתח.</div>
+    <div class="card pop d4"><b>מסביר, לא מבטיח</b>אחוז ההתאמה אינו סיכוי קבלה. מידע שלא אומת מסומן ככזה.</div>
+  </div>
+</section>
+
+<section class="scene" data-t="7.9" data-cap="והחידוש: המסע שלי. כל רמה היא משימה אמיתית שה-AI בונה, כמו במשחק.">
+  <span class="pill pop">שלב 2 · המסע שלי</span>
+  <h2 class="pop d1">הכנה כמו משחק: רמות, נקודות וכוכבים</h2>
+  <div class="map pop d1">
+    <svg viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M92 32 C75 30 70 14 55 16 C40 18 36 30 22 24 C14 21 10 12 8 8" fill="none" stroke="#f4ead0" stroke-width="6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M92 32 C75 30 70 14 55 16 C40 18 36 30 22 24 C14 21 10 12 8 8" fill="none" stroke="#c9b583" stroke-width="2" stroke-dasharray="1 12" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+    <div class="node done d2" style="right:8%;top:78%">✓<small>מכירים את התפקיד</small></div>
+    <div class="node done d3" style="right:30%;top:68%">✓<small>בונים בסיס</small></div>
+    <div class="node cur d4" style="right:50%;top:42%">3<small>מתרגלים</small></div>
+    <div class="node d5" style="right:74%;top:58%">4</div>
+    <div class="node d5" style="right:92%;top:20%">⚑</div>
+  </div>
+</section>
+
+<section class="scene" data-t="9" data-cap="שלושה שלבים: הצו הראשון, יום המאה והגיוס. תאריכים אופציונליים, וספירה לאחור.">
+  <span class="pill pop">ליווי עד יום הגיוס</span>
+  <h2 class="pop d1">שלושה שלבים, לפי הלוח של כל אחד</h2>
+  <div class="row">
+    <div class="card pop d2"><b>עד הצו הראשון</b>ידע ומיומנויות לתפקיד<div class="bar"><i style="--w:70%"></i></div></div>
+    <div class="card pop d3"><b>עד יום המאה</b>תקשורת, עבודת צוות והצגה עצמית<div class="bar"><i style="--w:35%"></i></div></div>
+    <div class="card pop d4"><b>עד הגיוס</b>היערכות ותחילת התפקיד<div class="bar"><i style="--w:10%"></i></div></div>
+  </div>
+  <p class="sub pop d5">⏳ "עוד 34 ימים" · ⚠ "האירוע עבר, נשארו 3 רמות" · התאריכים אופציונליים</p>
+</section>
+
+<section class="scene live" data-t="5.4" data-cap="זו האפליקציה החיה: לכל שלב תאריך והתקדמות משלו.">
+  <img class="phone pop d1" src="shots/1-phases.jpg" alt="">
+  <span class="pill tag pop">מהאפליקציה החיה</span>
+  <h2 class="pop d1">שלושה שלבים, לפי הלוח שלך</h2>
+  <p class="sub pop d2">תאריכים אופציונליים, ספירה לאחור והתקדמות נפרדת לכל אירוע.</p>
+</section>
+<section class="scene live" data-t="4.6" data-cap="ה-AI בנה מפת רמות אישית לתפקיד מפתח תוכנה.">
+  <img class="phone pop d1" src="shots/2-map.jpg" alt="">
+  <span class="pill tag pop">מהאפליקציה החיה</span>
+  <h2 class="pop d1">מפה שנבנתה לתפקיד</h2>
+  <p class="sub pop d2">רמות שה-AI תכנן לפי התפקיד, עם כוכבים על כל רמה שמסיימים.</p>
+</section>
+<section class="scene live" data-t="5.9" data-cap="כל רמה כוללת חידונים ומשימות כתובות עם משוב, בתוך האפליקציה.">
+  <img class="phone pop d1" src="shots/3-mission.jpg" alt="">
+  <span class="pill tag pop">מהאפליקציה החיה</span>
+  <h2 class="pop d1">משימה שה-AI יצר</h2>
+  <p class="sub pop d2">חידונים, משימות כתובות ובדיקה עצמית, הכול בלי לצאת מהאפליקציה.</p>
+</section>
+<section class="scene live" data-t="7.3" data-cap="ביום המאה מתרגלים כישורים כלליים בלבד. מה שנבדק בפועל נקבע על ידי הצבא.">
+  <img class="phone pop d1" src="shots/4-meah.jpg" alt="">
+  <span class="pill tag pop">מהאפליקציה החיה</span>
+  <h2 class="pop d1">יום המאה: כישורים כלליים</h2>
+  <p class="sub pop d2">תקשורת, עבודת צוות והצגה עצמית, בלי להתיימר לחקות את היום האמיתי.</p>
+</section>
+<section class="scene" data-t="5.5" data-cap="ה-AI מחליט כמה רמות צריך לכל תפקיד, ונותן משוב אישי.">
+  <span class="pill pop">AI שמלווה, לא רק עונה</span>
+  <h2 class="pop d1">מסע שמותאם לתפקיד ולתלמיד</h2>
+  <div class="row">
+    <div class="card pop d2"><b>תוכנית אישית</b>3–6 רמות בכל שלב, לפי התפקיד והזמן שנשאר.</div>
+    <div class="card pop d3"><b>משימות אמיתיות</b>חידונים עם הסבר, משימות כתובות ובדיקה עצמית.</div>
+    <div class="card pop d4"><b>משוב והתאמה</b>הרמה הבאה לומדת מהתוצאות הקודמות.</div>
+  </div>
+</section>
+
+<section class="scene" data-t="7.2" data-cap="התכוננת לתפקיד אחד וקיבלת אחר? הנקודות נשמרות, והמסע ממשיך.">
+  <span class="pill pop">החיים לא תמיד הולכים לפי התוכנית</span>
+  <h2 class="pop d1">התכוננת לתפקיד אחד וקיבלת אחר?</h2>
+  <div class="row" style="align-items:center">
+    <div class="card pop d2"><b>מפתח/ת תוכנה</b>240 נקודות</div>
+    <div class="big pop d3">←</div>
+    <div class="card dark pop d4"><b>תפקיד חדש</b>240 נקודות נשמרות, והמסע ממשיך משם</div>
+  </div>
+</section>
+
+<section class="scene" data-t="8.3" data-cap="בלי תעודת זהות או מידע רפואי. מידע לא מאומת מסומן, ואם ה-AI לא זמין, זה כתוב.">
+  <span class="pill pop">אמון ופרטיות</span>
+  <h2 class="pop d1">נבנה באחריות, במיוחד לבני נוער</h2>
+  <div class="row">
+    <div class="card pop d2"><b>פרטיות</b>בלי ת״ז, בלי מידע רפואי, בלי כתובת.</div>
+    <div class="card pop d3"><b>שקיפות</b>מידע לא מאומת מסומן, והתאמה אינה סיכוי קבלה.</div>
+    <div class="card pop d4"><b>AI ישר</b>כשה-AI לא זמין, זה כתוב, ויש משימות מובנות. אין AI מזויף.</div>
+  </div>
+</section>
+
+<section class="scene" data-t="6.6" data-cap="PIVOT: מגלים, מתאימים, מתכוננים, עד יום הגיוס.">
+  <div class="pop"><span class="logo">P</span></div>
+  <h1 class="pop d1">מגלים · מתאימים · מתכוננים</h1>
+  <h2 class="pop d2" style="color:var(--olive)">PIVOT: מלווים אותך עד יום הגיוס</h2>
+  <p class="sub pop d3">נבנה ב-OZ HACK · צוות 05 · אפליקציה עצמאית, אינה קשורה לצה״ל</p>
+</section>
+
+<div id="cap"></div>
+</div>
+<div id="ctl"><button id="pp">השהיה</button><button id="rs">מההתחלה</button></div>
+<script>
+const scenes=[...document.querySelectorAll('.scene')],cap=document.getElementById('cap'),bar=document.querySelector('#prog i');
+const total=scenes.reduce((a,s)=>a+ +s.dataset.t,0);let i=-1,t0=0,paused=false,elapsedBefore=0,timer=null;
+function show(n){scenes.forEach((s,k)=>s.classList.toggle('on',k===n));i=n;cap.textContent=scenes[n].dataset.cap;
+ if(speechSynthesis&&window.__voice){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(scenes[n].dataset.cap);u.lang='he-IL';speechSynthesis.speak(u)}}
+function start(n){clearTimeout(timer);show(n);elapsedBefore=scenes.slice(0,n).reduce((a,s)=>a+ +s.dataset.t,0);t0=performance.now();
+ timer=setTimeout(()=>{n+1<scenes.length?start(n+1):(bar.style.width='100%')},scenes[n].dataset.t*1000)}
+setInterval(()=>{if(paused||i<0)return;const e=elapsedBefore+Math.min((performance.now()-t0)/1000,+scenes[i].dataset.t);bar.style.width=Math.min(100,e/total*100)+'%'},100);
+pp.onclick=()=>{paused=!paused;pp.textContent=paused?'המשך':'השהיה';if(paused){clearTimeout(timer);speechSynthesis.pause()}else{const rem=scenes[i].dataset.t*1000-(performance.now()-t0);t0=performance.now()-(scenes[i].dataset.t*1000-rem);timer=setTimeout(()=>i+1<scenes.length&&start(i+1),rem);speechSynthesis.resume()}};
+rs.onclick=()=>start(0);
+addEventListener('keydown',e=>{if(e.key==='ArrowLeft'&&i+1<scenes.length)start(i+1);if(e.key==='ArrowRight'&&i>0)start(i-1);if(e.key==='v'){window.__voice=!window.__voice;if(!window.__voice)speechSynthesis.cancel()}});
+start(0);
+</script>
+</body>
+</html>
