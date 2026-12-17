@@ -81,3 +81,9 @@ UI never touches storage directly — it reads `usePivotState()` and mutates thr
 - **Without `ANTHROPIC_API_KEY` no missions can be created** (quest content is AI-only by design, nothing is faked); already-generated missions stay playable and the page links to the regular roadmap.
 - Rules given to the model: general preparation only, never imitate/predict official IDF tests, no invented official facts. The UI states the content is AI-generated, may contain errors, and that the level is preparation progress — not suitability or an admission chance.
 - Tested with a local stand-in server for the Anthropic API (full flow in the browser, malformed-output and unavailable paths, validator unit tests). **Not tested against the live API**: real output quality, Hebrew quality, answer-key correctness, and the `output_config.format` + `fallbacks` combination still need a run with a real key.
+
+### Update: journey works without AI + route map UI
+- Levels are now generated with the **AI when a key is configured**, otherwise from a **hand-written bank** (`src/lib/quest/bank.ts`, `curated.ts`): 2 quizzes chosen from the role's most relevant skills + 1 written task filled from the role description, per level. Levels carry `source: "ai" | "curated"` and the UI labels them honestly ("משימות מובנות" vs "נוצר ב-AI"). If the AI fails mid-request, a curated level is created instead and the user is told.
+- Written tasks always show self-check questions after submission; AI feedback is added only when available.
+- The quest page is a route map (`src/components/route-map.tsx`): 5 level nodes + summit on an illustrated hill, a side panel with the selected level, its reward and its missions.
+- Quiz answer keys in the bank were written and checked by hand, but have not been reviewed by a teacher/second person.

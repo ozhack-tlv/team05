@@ -130,12 +130,24 @@ function OpenPlayer({ roleId, level, mission, aiAvailable, onClose }: PlayerProp
         )}
       </div>
 
-      {done && (
+      {done && mission.result?.feedback && (
         <Card>
           <div className="flex items-center gap-2 text-sm font-medium text-accent">
             <Icon name="sparkle" className="size-4" /> משוב AI
           </div>
-          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed">{mission.result?.feedback ?? "לא התקבל משוב AI למשימה הזו."}</p>
+          <p className="mt-2 whitespace-pre-line text-sm leading-relaxed">{mission.result.feedback}</p>
+        </Card>
+      )}
+      {done && mission.selfCheck && mission.selfCheck.length > 0 && (
+        <Card>
+          <div className="flex items-center gap-2 text-sm font-medium text-accent">
+            <Icon name="check" className="size-4" /> בדיקה עצמית
+          </div>
+          <ul className="mt-2 list-disc space-y-1 ps-5 text-sm leading-relaxed text-muted">
+            {mission.selfCheck.map((q) => (
+              <li key={q}>{q}</li>
+            ))}
+          </ul>
         </Card>
       )}
       {note && <p className="text-sm text-warn">{note}</p>}
@@ -146,7 +158,7 @@ function OpenPlayer({ roleId, level, mission, aiAvailable, onClose }: PlayerProp
         </Button>
       ) : (
         <>
-          {!aiAvailable && <p className="text-xs text-muted">ה-AI אינו זמין כרגע, לכן התשובה תישמר בלי משוב.</p>}
+          {!aiAvailable && <p className="text-xs text-muted">משוב AI אינו זמין כרגע. אחרי השמירה תקבלו שאלות לבדיקה עצמית.</p>}
           <Button size="lg" className="w-full" disabled={!ok || busy} onClick={submit}>
             {busy ? "בודק את התשובה…" : aiAvailable ? "שליחה וקבלת משוב" : "שמירה וסיום"}
           </Button>
@@ -163,8 +175,9 @@ interface PlayerProps {
   onClose: () => void;
 }
 
-export function MissionPlayer(props: PlayerProps & { aiAvailable: boolean }) {
-  const { mission, level, onClose } = props;
+export function MissionPlayer(props: PlayerProps & { aiAvailable: boolean; source?: "ai" | "curated" }) {
+  const { mission, level, onClose, source } = props;
+  const curated = source === "curated";
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <button type="button" onClick={onClose} className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
@@ -174,7 +187,7 @@ export function MissionPlayer(props: PlayerProps & { aiAvailable: boolean }) {
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="accent">רמה {level}</Badge>
           <Badge icon="clock">{mission.minutes} דק׳</Badge>
-          <Badge icon="sparkle" tone="blue">נוצר ב-AI</Badge>
+          <Badge icon={curated ? "puzzle" : "sparkle"} tone="blue">{curated ? "משימה מובנית" : "נוצר ב-AI"}</Badge>
         </div>
         <h1 className="mt-3 text-2xl font-bold">{mission.title}</h1>
         <p className="mt-1.5 text-sm font-medium text-accent">{mission.goal}</p>
@@ -188,7 +201,9 @@ export function MissionPlayer(props: PlayerProps & { aiAvailable: boolean }) {
         )}
       </div>
       {mission.kind === "quiz" ? <QuizPlayer {...props} /> : <OpenPlayer {...props} />}
-      <p className="text-xs text-faint">התוכן נוצר אוטומטית על ידי AI ועלול להכיל טעויות. אין זה מבחן רשמי ואינו מנבא קבלה לתפקיד.</p>
+      <p className="text-xs text-faint">
+        {curated ? "המשימה נכתבה מראש על ידי צוות PIVOT ואינה נוצרה ב-AI." : "התוכן נוצר אוטומטית על ידי AI ועלול להכיל טעויות."} אין זה מבחן רשמי ואינו מנבא קבלה לתפקיד.
+      </p>
     </div>
   );
 }

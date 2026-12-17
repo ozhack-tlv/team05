@@ -73,7 +73,7 @@ export function parseGeneratedLevel(raw: unknown, level: number, now = new Date(
   if (missions.some((m) => m === null)) return null;
   const ms = missions as Mission[];
   if (!ms.some((m) => m.kind === "quiz")) return null;
-  return { level, title: arc.title, theme: arc.theme, generated_at: now, missions: ms };
+  return { level, title: arc.title, theme: arc.theme, generated_at: now, source: "ai", missions: ms };
 }
 
 // ---------- Scoring & progression ----------

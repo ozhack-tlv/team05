@@ -275,6 +275,8 @@ export interface Mission {
   questions?: QuizQuestion[];
   prompt?: string;
   tips?: string[];
+  /** open missions: questions for the learner to check their own answer (always shown after completion) */
+  selfCheck?: string[];
   status: "todo" | "done";
   result?: MissionResult;
 }
@@ -285,6 +287,8 @@ export interface QuestLevel {
   /** one-sentence description of what this level is about */
   theme: string;
   generated_at: string;
+  /** who wrote the missions: the AI, or the built-in curated bank (older saved levels have no value = AI) */
+  source?: "ai" | "curated";
   missions: Mission[];
 }
 
