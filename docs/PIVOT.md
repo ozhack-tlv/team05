@@ -32,7 +32,7 @@ Optional AI: copy `.env.example` to `.env.local` and set `ANTHROPIC_API_KEY`.
 | P1 | Role search & filtering (text, category, interest; sort by fit) | `/roles` |
 | P1 | Career simulator: area → preparation paths tree, side-by-side comparison, add steps to roadmap | `/simulator` |
 | P1 | Profile editing, questionnaire reset, data export, delete all data | `/profile` |
-| P1 | **Quest ("המסע שלי")**: AI-generated level-based missions (5 levels, quizzes + written tasks with AI feedback), completed inside PIVOT; next level unlocks when the previous is finished and adapts to earlier results | `src/lib/quest/*`, `src/components/mission-player.tsx`, `src/app/(app)/quest`, `/api/ai/quest-level`, `/api/ai/mission-feedback` |
+| P1 | **Quest ("המסע שלי")**: three event phases (until the first tzav / Yom HaMeah / enlistment), all open, optional event dates (countdown + "gap" badge), the AI decides the number of levels (3–6) per phase for the role (default plan without AI), a role-change journey that keeps earned points; AI-generated level-based missions (quizzes + written tasks, quizzes + written tasks with AI feedback), completed inside PIVOT; next level unlocks when the previous is finished and adapts to earlier results | `src/lib/quest/*`, `src/components/mission-player.tsx`, `src/app/(app)/quest`, `/api/ai/quest-level`, `/api/ai/mission-feedback` |
 | P1 | AI explanations + grounded role Q&A (when a key is configured) | `src/lib/ai/*`, `/api/ai/*` |
 | P1 | Sources & verification status on every role; methodology page | `/about` |
 | — | Privacy notice | `/privacy` |
@@ -47,7 +47,7 @@ src/
   app/(marketing)/      landing, privacy, about        (public layout)
   app/(app)/            dashboard, recommendations, roles, roadmap, simulator, profile  (app shell)
   app/onboarding/       questionnaire                   (focused layout)
-  app/api/ai/           status | explain | ask | quest-level | mission-feedback          (server-only AI routes)
+  app/api/ai/           status | explain | ask | quest-plan | quest-level | mission-feedback          (server-only AI routes)
   components/           UI primitives, shell, trust/verification, role & task components
   lib/types.ts          domain model (User, MilitaryRole, Recommendation, Roadmap, RoadmapTask)
   lib/data/             taxonomy, roles DB, simulator content

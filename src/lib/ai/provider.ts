@@ -20,13 +20,28 @@ export interface AskInput {
 
 export interface LevelInput {
   role: MilitaryRole;
-  level: number;
+  phase: "tzav" | "meah" | "enlist";
+  /** 1-based position inside the phase, and how many levels the phase has. */
+  levelIndex: number;
+  levelCount: number;
   levelTitle: string;
   levelTheme: string;
   profileSummary: string;
   /** Results of earlier missions, so difficulty and focus adapt. */
   performance: string;
   existingTitles: string[];
+  /** Set when the student was placed in a different role than the one they prepared for. */
+  previousRoleTitle?: string;
+}
+
+export interface PlanInput {
+  role: MilitaryRole;
+  phase: "tzav" | "meah" | "enlist";
+  profileSummary: string;
+  performance: string;
+  /** Days until the phase event, when the student entered a date. */
+  daysLeft?: number;
+  previousRoleTitle?: string;
 }
 
 export interface ReviewInput {
@@ -42,6 +57,8 @@ export interface AIProvider {
   answerRoleQuestion(input: AskInput): Promise<string>;
   /** Returns raw JSON from the model; the caller must validate it (parseGeneratedLevel). */
   generateLevel(input: LevelInput): Promise<unknown>;
+  /** Returns raw JSON {levels:[{title,theme}]}; the caller validates it (parsePlan). */
+  planLevels(input: PlanInput): Promise<unknown>;
   reviewAnswer(input: ReviewInput): Promise<string>;
 }
 
@@ -106,7 +123,7 @@ Hard rules:
 - Never state or guess official eligibility criteria, scores, profile numbers, unit names or service details. Do not invent facts about the role beyond the ROLE DATA.
 - Quiz questions must have exactly one objectively correct answer that you are certain of. Prefer well-established knowledge and reasoning problems. Keep every question self-contained. Make wrong options plausible. Spread the correct option position across questions. Write a short explanation for each.
 - Open missions are short written tasks (planning, analysis, reflection, explaining a concept in the student's own words) answerable in a text box in 2–8 sentences. They must not require external websites, files, other people, or physical activity.
-- Difficulty must match the level: level 1 is an easy introduction, level 5 is the hardest. Use the student's earlier results to focus on weaker areas and avoid repeating earlier missions.
+- Difficulty must match the position in the phase: the first level is an easy introduction, the last is the hardest of that phase. Use the student's earlier results to focus on weaker areas and avoid repeating earlier missions.
 - Do not ask for or use personal identifying details, medical details, or classified information.
 - Return only the JSON object requested.`;
 
@@ -149,3 +166,27 @@ export const LEVEL_SCHEMA = {
     },
   },
 } as const;
+
+export const PLAN_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["levels"],
+  properties: {
+    levels: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["title", "theme"],
+        properties: { title: { type: "string" }, theme: { type: "string" } },
+      },
+    },
+  },
+} as const;
+
+/** What a phase is about — the model must stay inside this and never imitate official events. */
+export const PHASE_GUIDE: Record<"tzav" | "meah" | "enlist", string> = {
+  tzav: "Phase: until the first call-up (tzav rishon). Build knowledge and skills for the student's target role: domain basics, logic, English, planning, reflection, and what to ask official sources.",
+  meah: "Phase: until Yom HaMeah — a group video meeting after the first call-up, where recruiters get to know candidates (communication, thinking, teamwork). Missions practise GENERAL skills only: speaking clearly, listening, teamwork, presenting oneself, thinking aloud. NEVER imitate, describe or predict what the army actually does or tests that day; the army decides that.",
+  enlist: "Phase: until enlistment day. Readiness: habits, planning, handling change, learning how to start in a new role, questions to ask officially. Never describe real course or service content.",
+};

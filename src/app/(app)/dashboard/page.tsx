@@ -7,7 +7,7 @@ import { CategoryIcon, ScorePill } from "@/components/roles";
 import { Badge, Card, LinkButton, ProgressRing } from "@/components/ui";
 import { getRole } from "@/lib/data/roles";
 import { LABELS } from "@/lib/data/taxonomy";
-import { MAX_LEVEL, isLevelDone, questStats } from "@/lib/quest/quest";
+import { questStats } from "@/lib/quest/quest";
 import { actions } from "@/lib/storage/store";
 
 function greeting() {
@@ -23,9 +23,7 @@ export default function DashboardPage() {
         const target = s.targetRoleId ? getRole(s.targetRoleId) : undefined;
         const quest = target ? s.quests?.[target.id] : undefined;
         const qs = questStats(quest);
-        const lastLevel = quest?.levels[quest.levels.length - 1];
-        const partial = lastLevel && !isLevelDone(lastLevel) ? lastLevel.missions.filter((m) => m.status === "done").length / lastLevel.missions.length : 0;
-        const progress = Math.round(((qs.completedLevels + partial) / MAX_LEVEL) * 100);
+        const progress = qs.pct;
         const nextMission = quest?.levels.flatMap((l) => l.missions.map((m) => ({ m, level: l.level }))).find((x) => x.m.status === "todo");
 
         return (
@@ -46,7 +44,7 @@ export default function DashboardPage() {
                       <Badge tone="accent" icon="target">תפקיד היעד</Badge>
                       <h2 className="mt-2 text-xl font-semibold">{target.title}</h2>
                       <p className="mt-1 text-sm text-muted">
-                        רמה {qs.allDone ? MAX_LEVEL : qs.currentLevel} מתוך {MAX_LEVEL} · {qs.xp} נקודות
+                        {qs.levelsDone} מתוך {qs.totalLevels} רמות · {qs.xp} נקודות
                         {qs.missionsTotal > 0 ? ` · ${qs.missionsDone} מתוך ${qs.missionsTotal} משימות הושלמו` : ""}
                       </p>
                     </div>

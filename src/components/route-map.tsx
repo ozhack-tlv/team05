@@ -5,7 +5,8 @@ import { cn } from "@/lib/utils";
 export type NodeState = "done" | "current" | "ready" | "locked";
 
 export interface MapNode {
-  id: number; // 1..5 = levels, 6 = summit
+  id: number; // 1..n = levels of the phase, n+1 = summit
+  summit?: boolean;
   label: string;
   icon: IconName;
   state: NodeState;
@@ -28,6 +29,27 @@ function smoothPath(pts: { x: number; y: number }[]): string {
     d += ` C ${c1.x} ${c1.y} ${c2.x} ${c2.y} ${p2.x} ${p2.y}`;
   }
   return d;
+}
+
+const TRACK = [
+  { x: 17, y: 82 },
+  { x: 40, y: 74 },
+  { x: 66, y: 65 },
+  { x: 27, y: 49 },
+  { x: 52, y: 35 },
+  { x: 67, y: 15 },
+] as const;
+
+/** Evenly spaced positions along the winding track for any number of nodes (levels + summit). */
+export function layoutNodes(count: number): { x: number; y: number }[] {
+  if (count <= 1) return [{ ...TRACK[TRACK.length - 1] }];
+  return Array.from({ length: count }, (_, i) => {
+    const t = (i / (count - 1)) * (TRACK.length - 1);
+    const a = Math.floor(t);
+    const b = Math.min(a + 1, TRACK.length - 1);
+    const f = t - a;
+    return { x: TRACK[a].x + (TRACK[b].x - TRACK[a].x) * f, y: TRACK[a].y + (TRACK[b].y - TRACK[a].y) * f };
+  });
 }
 
 function Scene({ route }: { route: string }) {
@@ -134,9 +156,9 @@ export function RouteMap({ nodes, selected, onSelect }: { nodes: MapNode[]; sele
                 locked && "text-muted",
               )}
             >
-              {n.id <= 5 ? `${n.id}. ` : ""}
+              {!n.summit ? `${n.id}. ` : ""}
               {n.label}
-              {n.id <= 5 && <Stars n={n.stars} />}
+              {!n.summit && <Stars n={n.stars} />}
             </span>
           </button>
         );

@@ -238,6 +238,8 @@ export interface AppState {
   roadmaps: Record<string, Roadmap>;
   /** AI-generated level missions, keyed by role id (absent in older saved states) */
   quests?: Record<string, Quest>;
+  /** the user's real-life dates for each event (ISO yyyy-mm-dd), all optional */
+  journey?: { dates: Partial<Record<Phase, string>> };
 }
 
 // ---------- Quest (AI-generated, level-based preparation missions) ----------
@@ -281,8 +283,21 @@ export interface Mission {
   result?: MissionResult;
 }
 
+/** The three stages of the journey, each leading up to a real event. */
+export type Phase = "tzav" | "meah" | "enlist";
+
+export interface PlanItem {
+  title: string;
+  theme: string;
+}
+
 export interface QuestLevel {
+  /** unique running number across all phases of this quest */
   level: number;
+  /** which stage this level belongs to (absent in older saved quests = "tzav") */
+  phase?: Phase;
+  /** 1-based position inside the phase (absent in older saved quests = level) */
+  index?: number;
   title: string;
   /** one-sentence description of what this level is about */
   theme: string;
@@ -296,6 +311,12 @@ export interface Quest {
   id: string;
   role_id: string;
   levels: QuestLevel[];
+  /** the level outline of each phase (AI-planned or the default); absent = default plan */
+  plans?: Partial<Record<Phase, PlanItem[]>>;
+  /** points carried over from an earlier role's journey */
+  carriedXp?: number;
+  /** set when this journey continues one built for another role */
+  from_role_id?: string;
   created_at: string;
   updated_at: string;
 }

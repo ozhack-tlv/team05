@@ -1,6 +1,6 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
-import { LEVEL_SCHEMA, QUEST_SYSTEM_PROMPT, SYSTEM_PROMPT, roleContext, type AIProvider, type AskInput, type ExplainInput, type LevelInput, type ReviewInput } from "./provider";
+import { LEVEL_SCHEMA, PHASE_GUIDE, PLAN_SCHEMA, QUEST_SYSTEM_PROMPT, SYSTEM_PROMPT, roleContext, type AIProvider, type AskInput, type ExplainInput, type LevelInput, type PlanInput, type ReviewInput } from "./provider";
 
 const MODEL = process.env.PIVOT_AI_MODEL || "claude-opus-5-5";
 
@@ -40,7 +40,7 @@ export class AnthropicProvider implements AIProvider {
       messages: [
         {
           role: "user",
-          content: `ROLE DATA:\n${roleContext(i.role)}\n\nSTUDENT PROFILE (anonymous summary):\n${i.profileSummary}\n\nEARLIER RESULTS:\n${i.performance}\n\nEARLIER MISSION TITLES (do not repeat):\n${i.existingTitles.join("; ") || "none"}\n\nWrite LEVEL ${i.level} of 5 — "${i.levelTitle}": ${i.levelTheme}\nProduce 3–4 missions: at least two quizzes (3–5 questions each, 3–4 options) and at least one open mission. For open missions set questions to [] ; for quizzes set prompt to "". Use skill "none" when no single skill fits. minutes is the realistic time (5–20).`,
+          content: `ROLE DATA:\n${roleContext(i.role)}\n\nSTUDENT PROFILE (anonymous summary):\n${i.profileSummary}\n\nEARLIER RESULTS:\n${i.performance}\n\nEARLIER MISSION TITLES (do not repeat):\n${i.existingTitles.join("; ") || "none"}\n\n${PHASE_GUIDE[i.phase]}${i.previousRoleTitle ? `\nThe student prepared for the role "${i.previousRoleTitle}" first and is now placed in this role; build on transferable skills.` : ""}\n\nWrite level ${i.levelIndex} of ${i.levelCount} in this phase — "${i.levelTitle}": ${i.levelTheme}\nProduce 3–4 missions: at least two quizzes (3–5 questions each, 3–4 options) and at least one open mission. For open missions set questions to [] ; for quizzes set prompt to "". Use skill "none" when no single skill fits. minutes is the realistic time (5–20).`,
         },
       ],
     });
@@ -48,6 +48,26 @@ export class AnthropicProvider implements AIProvider {
     const raw = response.content.map((b) => (b.type === "text" ? b.text : "")).join("").trim();
     const body = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
     return JSON.parse(body) as unknown;
+  }
+
+  async planLevels(i: PlanInput): Promise<unknown> {
+    const response = await this.client.beta.messages.create({
+      model: MODEL,
+      max_tokens: 2000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default",
+      output_config: { effort: "low", format: { type: "json_schema", schema: PLAN_SCHEMA as unknown as Record<string, unknown> } },
+      system: QUEST_SYSTEM_PROMPT,
+      messages: [
+        {
+          role: "user",
+          content: `ROLE DATA:\n${roleContext(i.role)}\n\nSTUDENT PROFILE (anonymous summary):\n${i.profileSummary}\n\nEARLIER RESULTS:\n${i.performance}\n\n${PHASE_GUIDE[i.phase]}\n${i.daysLeft !== undefined ? `Days left until this event: ${i.daysLeft}.` : "The event date is unknown."}${i.previousRoleTitle ? `\nThe student prepared for "${i.previousRoleTitle}" first and is now placed in this role.` : ""}\n\nPlan the levels of this phase for THIS role: between 3 and 6 levels, ordered easy to hard, each with a short Hebrew title (3–6 words) and a one-sentence Hebrew theme. Choose the number of levels by how much this role requires the student to learn in this phase (and the days left, if known). Do not include official content.`,
+        },
+      ],
+    });
+    if (response.stop_reason === "refusal") throw new Error("refused");
+    const raw = response.content.map((b) => (b.type === "text" ? b.text : "")).join("").trim();
+    return JSON.parse(raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "")) as unknown;
   }
 
   async reviewAnswer(i: ReviewInput): Promise<string> {

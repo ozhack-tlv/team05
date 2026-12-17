@@ -6,8 +6,8 @@ import { useSyncExternalStore } from "react";
 import { ROLES, getRole } from "@/lib/data/roles";
 import { topRecommendations } from "@/lib/matching/engine";
 import { buildRoadmap, computeProgress, newCustomTask } from "@/lib/roadmap/generator";
-import { emptyQuest, quizScore } from "@/lib/quest/quest";
-import type { AppState, ProfileData, QuestLevel, Recommendation, RoadmapTask, TaskStatus } from "@/lib/types";
+import { emptyQuest, levelIndex, levelPhase, questStats, quizScore } from "@/lib/quest/quest";
+import type { AppState, Phase, PlanItem, ProfileData, QuestLevel, Recommendation, RoadmapTask, TaskStatus } from "@/lib/types";
 import { uid } from "@/lib/utils";
 import { EMPTY_STATE, LocalStorageRepository, STORAGE_KEY, isValidState, type PivotRepository } from "./repository";
 
@@ -250,9 +250,44 @@ export const actions = {
   addQuestLevel(roleId: string, level: QuestLevel) {
     const s = current();
     const quest = s.quests?.[roleId] ?? emptyQuest(roleId);
-    if (quest.levels.some((l) => l.level === level.level)) return; // never overwrite finished work
+    // never overwrite finished work: a level number or a phase slot that exists is kept
+    if (quest.levels.some((l) => l.level === level.level || (levelPhase(l) === levelPhase(level) && levelIndex(l) === levelIndex(level)))) return;
     const next = { ...quest, levels: [...quest.levels, level], updated_at: new Date().toISOString() };
     commit({ ...s, quests: { ...s.quests, [roleId]: next } });
+  },
+
+  /** Stores the level outline of one phase (AI-planned). Ignored once that phase has levels. */
+  setQuestPlan(roleId: string, phase: Phase, plan: PlanItem[]) {
+    const s = current();
+    const quest = s.quests?.[roleId] ?? emptyQuest(roleId);
+    if (quest.levels.some((l) => levelPhase(l) === phase)) return;
+    commit({ ...s, quests: { ...s.quests, [roleId]: { ...quest, plans: { ...quest.plans, [phase]: plan }, updated_at: new Date().toISOString() } } });
+  },
+
+  /** Sets (or clears, with null) the date of an event. Dates are optional and only drive the countdown and gap. */
+  setEventDate(phase: Phase, iso: string | null) {
+    const s = current();
+    const dates = { ...s.journey?.dates };
+    if (iso) dates[phase] = iso;
+    else delete dates[phase];
+    commit({ ...s, journey: { ...s.journey, dates } });
+  },
+
+  /**
+   * The student was placed in a different role than the one they prepared for. A new journey is
+   * started for the new role that keeps the points earned so far; the old journey stays saved.
+   */
+  switchActualRole(newRoleId: string) {
+    const s = current();
+    const role = getRole(newRoleId);
+    const oldId = s.targetRoleId;
+    if (!s.user || !role || !oldId || oldId === newRoleId) return;
+    const old = s.quests?.[oldId];
+    const prior = s.quests?.[newRoleId];
+    const carried = questStats(old).xp;
+    const quest = prior ?? emptyQuest(newRoleId, { from_role_id: oldId, carriedXp: carried });
+    const roadmaps = s.roadmaps[newRoleId] ? s.roadmaps : { ...s.roadmaps, [newRoleId]: buildRoadmap(s.user.profile_data, role, s.user.id) };
+    commit({ ...s, targetRoleId: newRoleId, roadmaps, quests: { ...s.quests, [newRoleId]: quest } });
   },
 
   /** Records a finished mission. Quiz score is computed here from the stored answer key. */
