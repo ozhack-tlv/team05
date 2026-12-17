@@ -148,9 +148,9 @@ export function RoleDetail({ id }: { id: string }) {
           {!s.user ? (
             <LinkButton href="/onboarding" icon="sparkle">לבדיקת התאמה אישית</LinkButton>
           ) : isTarget ? (
-            <LinkButton href="/roadmap" icon="route">למסלול ההכנה שלי</LinkButton>
+            <LinkButton href="/quest" icon="route">למסע ההכנה שלי</LinkButton>
           ) : (
-            <SetTargetButton roleId={role.id} size="md" label={s.targetRoleId ? "החלפה לתפקיד היעד ובניית מסלול" : "בחירה כתפקיד יעד ובניית מסלול"} />
+            <SetTargetButton roleId={role.id} size="md" label={s.targetRoleId ? "החלפה לתפקיד היעד והתחלת המסע" : "בחירה כתפקיד יעד והתחלת המסע"} />
           )}
         </div>
       </Card>

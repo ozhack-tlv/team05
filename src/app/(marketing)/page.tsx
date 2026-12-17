@@ -8,7 +8,7 @@ import { ROLES } from "@/lib/data/roles";
 const STRIP: { icon: IconName; title: string; text: string }[] = [
   { icon: "user", title: "פרופיל אישי", text: "שאלון קצר שנשמר תוך כדי ואפשר לערוך בכל זמן" },
   { icon: "target", title: "התאמת תפקידים", text: `${ROLES.length} תפקידים עם הסבר שקוף למה הם עולים` },
-  { icon: "route", title: "מסלול הכנה אישי", text: "ניתוח פערים ומשימות מעשיות לפי עדיפות" },
+  { icon: "route", title: "מסע הכנה אישי", text: "משימות אינטראקטיביות ברמות עולות, בתוך האפליקציה" },
   { icon: "branch", title: "סימולטור מסלולים", text: "השוואה בין דרכי הכנה חלופיות" },
 ];
 
@@ -16,7 +16,7 @@ const JOURNEY: { icon: IconName; title: string; text: string }[] = [
   { icon: "edit", title: "ממלאים שאלון", text: "תחומי עניין, לימודים, מיומנויות והעדפות" },
   { icon: "sparkle", title: "מקבלים המלצות", text: "3–5 תפקידים עם פירוט ההתאמה" },
   { icon: "target", title: "בוחרים תפקיד יעד", text: "מכירים את התפקיד ואת מצב אימות המידע" },
-  { icon: "route", title: "בונים מסלול", text: "משימות הכנה, פערי מיומנויות ויעדים" },
+  { icon: "route", title: "יוצאים למסע", text: "רמות, משימות, כוכבים ונקודות כמו במשחק" },
   { icon: "check", title: "עוקבים ומתקדמים", text: "מסמנים משימות ורואים את ההתקדמות" },
 ];
 
@@ -35,7 +35,7 @@ export default function LandingPage() {
             <span className="text-accent">עוד לפני הגיוס</span>
           </h1>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-            גלו אילו תפקידים בצה״ל עשויים להתאים לכם, הבינו את האפשרויות ובנו מסלול אישי בעזרת AI.
+            גלו אילו תפקידים בצה״ל עשויים להתאים לכם, הבינו את האפשרויות והתקדמו במסע הכנה אישי ברמות.
           </p>
           <div className="mt-8">
             <HeroCta />

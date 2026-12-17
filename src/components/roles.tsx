@@ -159,7 +159,7 @@ export function RecommendationCard({ rec, rank, isTarget }: { rec: Recommendatio
           לעמוד התפקיד
         </LinkButton>
         {isTarget ? (
-          <LinkButton href="/roadmap" size="sm" icon="route">למסלול שלי</LinkButton>
+          <LinkButton href="/quest" size="sm" icon="route">למסע שלי</LinkButton>
         ) : (
           <SetTargetButton roleId={role.id} />
         )}
@@ -176,7 +176,7 @@ export function SetTargetButton({ roleId, size = "sm", label = "בחירה כת�
       icon="target"
       onClick={() => {
         actions.setTargetRole(roleId);
-        router.push("/roadmap");
+        router.push("/quest");
       }}
     >
       {label}

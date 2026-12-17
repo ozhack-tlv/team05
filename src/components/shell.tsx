@@ -7,10 +7,9 @@ import { AccountMenu } from "./account";
 import { Icon, type IconName } from "./icons";
 
 const NAV: { href: string; label: string; icon: IconName }[] = [
-  { href: "/dashboard", label: "ראשי", icon: "home" },
+  { href: "/dashboard", label: "לוח בקרה", icon: "home" },
   { href: "/roles", label: "תפקידים", icon: "grid" },
   { href: "/quest", label: "המסע שלי", icon: "mountain" },
-  { href: "/roadmap", label: "מסלול", icon: "route" },
   { href: "/simulator", label: "סימולטור", icon: "branch" },
   { href: "/profile", label: "פרופיל", icon: "user" },
 ];
@@ -75,7 +74,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       {/* Mobile bottom navigation */}
       <nav aria-label="ניווט ראשי (נייד)" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
-        <ul className="grid grid-cols-6">
+        <ul className="grid grid-cols-5">
           {NAV.map((n) => {
             const active = isActive(pathname, n.href);
             return (
@@ -83,7 +82,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <Link
                   href={n.href}
                   aria-current={active ? "page" : undefined}
-                  className={cn("flex flex-col items-center gap-1 py-2.5 text-[10px]", active ? "text-accent" : "text-muted")}
+                  className={cn("flex flex-col items-center gap-1 py-2.5 text-[11px]", active ? "text-accent" : "text-muted")}
                 >
                   <Icon name={n.icon} className="size-5" />
                   {n.label}

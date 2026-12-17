@@ -242,7 +242,7 @@ export default function SimulatorPage() {
 
       {toast && (
         <div role="status" className="fixed inset-x-4 bottom-24 z-40 mx-auto w-fit animate-fade-up rounded-xl border border-ok/30 bg-surface px-4 py-3 text-sm shadow-xl md:bottom-8">
-          <Icon name="check" className="me-1.5 inline size-4 text-ok" /> {toast} · <Link href="/roadmap" className="text-accent hover:underline">למסלול</Link>
+          <Icon name="check" className="me-1.5 inline size-4 text-ok" /> {toast} · <Link href="/quest" className="text-accent hover:underline">למסע</Link>
         </div>
       )}
     </>
