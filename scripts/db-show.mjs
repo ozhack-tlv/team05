@@ -1,9 +1,10 @@
 // npm run db:show            → lists the tables and how many rows each has
 // npm run db:show -- guestbook → shows the latest 20 rows of a table
-import pg from "pg";
+import { Client, neonConfig } from "@neondatabase/serverless";
 import { requireDatabaseUrl } from "./env.mjs";
 
-const client = new pg.Client({ connectionString: requireDatabaseUrl() });
+neonConfig.webSocketConstructor = globalThis.WebSocket; // port 443
+const client = new Client({ connectionString: requireDatabaseUrl() });
 await client.connect();
 
 try {
