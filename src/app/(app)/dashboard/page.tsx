@@ -8,6 +8,8 @@ import { Badge, Card, LinkButton, ProgressRing } from "@/components/ui";
 import { getRole } from "@/lib/data/roles";
 import { LABELS } from "@/lib/data/taxonomy";
 import { questStats } from "@/lib/quest/quest";
+import { FitnessInvite } from "@/components/combat-fitness";
+import { shouldInviteToFitness } from "@/lib/fitness";
 import { actions } from "@/lib/storage/store";
 
 function greeting() {
@@ -29,6 +31,7 @@ export default function DashboardPage() {
         return (
           <div className="space-y-6">
             <SaveProgressPrompt />
+            {shouldInviteToFitness(s) && <FitnessInvite />}
             <div>
               <p className="text-sm text-muted">{greeting()}{s.user.display_name ? `, ${s.user.display_name}` : ""} 👋</p>
               <h1 className="mt-1 text-2xl font-bold sm:text-3xl">לוח הבקרה שלך</h1>
@@ -135,11 +138,12 @@ export default function DashboardPage() {
             </div>
 
             {/* Shortcuts */}
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
               {(
                 [
                   { href: "/roles", icon: "grid", label: "גילוי תפקידים" },
                   { href: "/simulator", icon: "branch", label: "סימולטור מסלולים" },
+                  { href: "/fitness", icon: "users", label: "קבוצות כושר קרבי" },
                   { href: "/onboarding", icon: "edit", label: "עדכון השאלון", onClick: () => actions.resetQuestionnaire() },
                   { href: "/profile", icon: "user", label: "פרופיל והגדרות" },
                 ] as { href: string; icon: IconName; label: string; onClick?: () => void }[]

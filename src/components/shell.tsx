@@ -6,11 +6,12 @@ import { cn } from "@/lib/utils";
 import { AccountMenu } from "./account";
 import { Icon, type IconName } from "./icons";
 
-const NAV: { href: string; label: string; icon: IconName }[] = [
+const NAV: { href: string; label: string; icon: IconName; desktopOnly?: boolean }[] = [
   { href: "/dashboard", label: "לוח בקרה", icon: "home" },
   { href: "/roles", label: "תפקידים", icon: "grid" },
   { href: "/quest", label: "המסע שלי", icon: "mountain" },
   { href: "/simulator", label: "סימולטור", icon: "branch" },
+  { href: "/fitness", label: "כושר קרבי", icon: "users", desktopOnly: true },
   { href: "/profile", label: "פרופיל", icon: "user" },
 ];
 
@@ -75,7 +76,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* Mobile bottom navigation */}
       <nav aria-label="ניווט ראשי (נייד)" className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
         <ul className="grid grid-cols-5">
-          {NAV.map((n) => {
+          {NAV.filter((n) => !n.desktopOnly).map((n) => {
             const active = isActive(pathname, n.href);
             return (
               <li key={n.href}>

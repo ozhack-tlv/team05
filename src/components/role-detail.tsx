@@ -6,6 +6,7 @@ import { LABELS } from "@/lib/data/taxonomy";
 import { matchRole, similarRoles } from "@/lib/matching/engine";
 import { usePivotState } from "@/lib/storage/store";
 import type { MatchFactor, MilitaryRole, ProfileData, SkillId } from "@/lib/types";
+import { CombatFitnessCard } from "./combat-fitness";
 import { Icon } from "./icons";
 import { CategoryIcon, FactorBreakdown, RoleCard, ScorePill, SetTargetButton } from "./roles";
 import { profileSummary } from "@/lib/ai/summary";
@@ -197,6 +198,8 @@ export function RoleDetail({ id }: { id: string }) {
               ))}
             </ul>
           </Card>
+
+          {role.category === "combat" && <CombatFitnessCard />}
 
           <Card className="space-y-5">
             <UnverifiedBlock info={role.eligibility_information} title="תנאי סף רשמיים" />

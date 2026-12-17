@@ -7,6 +7,8 @@ import { RouteMap, layoutNodes, type MapNode, type NodeState } from "@/component
 import { useAIStatus } from "@/components/trust";
 import { Badge, Button, Card, EmptyState, LinkButton, ProgressBar, inputClass } from "@/components/ui";
 import { ROLES, getRole } from "@/lib/data/roles";
+import { FitnessInvite } from "@/components/combat-fitness";
+import { shouldInviteToFitness } from "@/lib/fitness";
 import { requestLevel, requestPlan } from "@/lib/quest/client";
 import { buildCuratedLevel } from "@/lib/quest/curated";
 import {
@@ -345,6 +347,8 @@ export default function QuestPage() {
                 <p className="mt-1 text-sm text-muted">סיום הרמות משקף את ההתקדמות שלך בהכנה בתוך PIVOT בלבד. הוא אינו מדד להתאמה לתפקיד או לקבלה אליו. לפרטים רשמיים יש לפנות לגורמים המוסמכים.</p>
               </Card>
             )}
+
+            {shouldInviteToFitness(s) && <FitnessInvite />}
 
             {/* Placed in a different role */}
             <Card>

@@ -87,3 +87,13 @@ UI never touches storage directly — it reads `usePivotState()` and mutates thr
 - Written tasks always show self-check questions after submission; AI feedback is added only when available.
 - The quest page is a route map (`src/components/route-map.tsx`): 5 level nodes + summit on an illustrated hill, a side panel with the selected level, its reward and its missions.
 - Quiz answer keys in the bank were written and checked by hand, but have not been reviewed by a teacher/second person.
+
+## Combat Fitness groups ("קבוצות כושר קרבי") — how it works and its limits
+
+- **Invite:** a card on the dashboard and the quest page ("מתעניין בשירות קרבי?…") shows only for grades 10–12 with combat interest (target role, "field" service preference, or a combat role in the top recommendations). "אולי בהמשך" hides it (localStorage). No promise of acceptance anywhere.
+- **Pages:** `/fitness` (browse, filter, join, my groups), `/fitness/register`, `/fitness/new`, `/fitness/group?id=…` (dashboard), `/fitness/session?id=…&n=…` (training session). Tables in `db/003_fitness_groups.sql`; API under `/api/fitness/*`, all with auth + same-origin checks.
+- **Matching:** age (20) + area (30) + level (25/10) + overlapping availability (25). Scheduling: members mark weekly slots, the group sees counts, votes, organizer locks up to 3 slots → next session.
+- **Plans:** 3 levels × 3 sessions with warm-up/main/cool-down, gradual progression, recovery week; safety notes; no selection simulations.
+- **Privacy:** no ID number, phone, address or medical data stored; other members see only display name, level, role. Age window 15–19 (assumption); minors need a guardian-consent checkbox.
+- **Demo limits (assumptions):** verification is clearly labelled demo (no identity provider); guardian consent is a self-declared checkbox; reports/blocks are only stored (no moderation staff, no notifications); no seeded fake groups; nav entry is desktop-only (mobile reaches it via the dashboard tile).
+- **Verification:** 73 unit tests; 56-check API end-to-end run against the live DB (cleaned up afterwards); build passes.
